@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Principito</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Variables editables para tamaños */
+      --title-font-size: 26px;
+      --subtitle-font-size: 18px;
+      --header-font-size: 22px;
+      --dedication-font-size: 18px;
+      --quote-font-size: 16px;
+      --page-font-size: 18px;
+      --final-title-font-size: 28px;
+      --signature-font-size: 26px;
+      
+      /* Variables editables para colores */
+      --title-color: white;
+      --subtitle-color: rgba(255,255,255,0.95);
+      --header-color: #8b4513;
+      --dedication-color: #5a3921;
+      --quote-color: #5a3921;
+      --page-text-color: #333;
+      --final-title-color: #8b4513;
+      --signature-color: #8b4513;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Cormorant Garamond', serif;
+      background: url('https://images.unsplash.com/photo-1496284427489-f59461d8a8f3?auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      box-sizing: border-box;
+      color: var(--page-text-color);
+    }
+    
+    .container {
+      display: flex;
+      flex-direction: row;
+      background-color: rgba(255, 255, 255, 0.92);
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.15);
+      max-width: 800px;
+      width: 100%;
+    }
+    
+    .flower-section {
+      width: 50%;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+    
+    .book-section {
+      width: 50%;
+      padding: 1rem;
+      box-sizing: border-box;
+    }
+    
+    .flower-header {
+      font-size: var(--header-font-size);
+      font-weight: 600;
+      color: var(--header-color);
+      margin-bottom: 15px;
+      text-align: center;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+      letter-spacing: 0.5px;
+    }
+    
+    .flower-image-container {
+      width: 180px;
+      height: 180px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: rgba(255,255,255,0.3);
+      border-radius: 15px;
+      padding: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    
+    .flower-image-container img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    
+    .flower-dedication {
+      font-size: var(--dedication-font-size);
+      color: var(--dedication-color);
+      margin: 15px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-style: italic;
+      font-weight: 500;
+    }
+    
+    .flower-quote {
+      margin-top: 15px;
+      font-style: italic;
+      background-color: rgba(255, 255, 255, 0.8);
+      padding: 1rem;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      border-left: 3px solid #8b5e3c;
+      font-weight: 500;
+      font-size: var(--quote-font-size);
+      color: var(--quote-color);
+    }
+    
+    .book {
+      position: relative;
+      width: 100%;
+      height: 420px;
+      perspective: 1500px;
+      background: linear-gradient(to right, #eae0c8 0%, #f7f2e8 100%);
+      border: 6px solid #8b5e3c;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+    
+    .page-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
+    
+    .page {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: #fffef9;
+      padding: 2rem;
+      box-sizing: border-box;
+      transform-origin: left center;
+      backface-visibility: hidden;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+      overflow: hidden;
+      border-radius: 6px;
+    }
+    
+    .cover-page {
+      background: #8b4513 url('https://dbdzm869oupei.cloudfront.net/img/sticker/preview/8523.png') center/cover no-repeat;
+      color: white;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.9);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    
+    .page-front {
+      transform: rotateY(0deg);
+      z-index: 2;
+    }
+    
+    .page-back {
+      transform: rotateY(180deg);
+      z-index: 1;
+    }
+    
+    .page-turning {
+      animation: pageTurn 0.9s ease-in-out forwards;
+      z-index: 3;
+      box-shadow: -8px 0 20px rgba(0,0,0,0.25);
+    }
+    
+    @keyframes pageTurn {
+      0% { transform: rotateY(0deg); }
+      50% { transform: rotateY(-90deg) translateZ(20px); }
+      100% { transform: rotateY(-180deg); }
+    }
+    
+    .page-appearing {
+      animation: pageAppear 0.9s ease-in-out forwards;
+      z-index: 2;
+    }
+    
+    @keyframes pageAppear {
+      0% { transform: rotateY(180deg); }
+      50% { transform: rotateY(90deg) translateZ(20px); }
+      100% { transform: rotateY(0deg); }
+    }
+    
+    .page-content {
+      font-size: var(--page-font-size);
+      line-height: 1.8;
+      height: 100%;
+      overflow-y: auto;
+      padding: 10px;
+      font-weight: 500;
+      text-align: justify;
+      hyphens: auto;
+    }
+    
+    .page-content p {
+      margin: 0 0 1.2em 0;
+      text-indent: 1.5em;
+    }
+    
+    .page-button {
+      position: absolute;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid #8b5e3c;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 22px;
+      cursor: pointer;
+      bottom: 20px;
+      transition: all 0.3s;
+      color: #8b5e3c;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      font-family: 'Cormorant Garamond', serif;
+    }
+    
+    .page-button:hover {
+      background: white;
+      transform: scale(1.15);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+    }
+    
+    .prev-button {
+      left: 20px;
+    }
+    
+    .next-button {
+      right: 20px;
+    }
+    
+    .cover-title {
+      text-align: center;
+      font-size: var(--title-font-size);
+      font-weight: 700;
+      color: var(--title-color);
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    
+    .cover-subtitle {
+      text-align: center;
+      font-size: var(--subtitle-font-size);
+      color: var(--subtitle-color);
+      font-style: italic;
+      margin-top: -5px;
+      font-weight: 500;
+    }
+    
+    .final-page {
+      background: #f9f7f0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+    }
+    
+    .dedication {
+      font-size: var(--dedication-font-size);
+      line-height: 1.2;
+      color: var(--dedication-color);
+      margin-top: 20px;
+      font-style: italic;
+      max-width: 80%;
+      font-weight: 500;
+      text-align: center;
+    }
+    
+    .signature {
+      margin-top: 30px;
+      font-family: 'Brush Script MT', cursive;
+      font-size: var(--signature-font-size);
+      color: var(--signature-color);
+    }
+    
+    .final-title {
+      color: var(--final-title-color);
+      font-size: var(--final-title-font-size);
+      font-weight: 700;
+      margin-bottom: 30px;
+      letter-spacing: 1px;
+    }
+
+    /* Media Queries para Responsividad */
+    @media (max-width: 768px) {
+      :root {
+        --title-font-size: 22px;
+        --subtitle-font-size: 15px;
+        --header-font-size: 20px;
+        --page-font-size: 17px;
+        --final-title-font-size: 24px;
+      }
+      
+      .container {
+        flex-direction: column;
+        align-items: center;
+        padding: 1.5rem;
+        max-width: 90%;
+      }
+      
+      .flower-section, .book-section {
+        width: 100%;
+        padding: 0.5rem;
+      }
+      
+      .flower-section {
+        margin-bottom: 1.5rem;
+      }
+      
+      .book {
+        height: 380px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      :root {
+        --title-font-size: 20px;
+        --header-font-size: 18px;
+        --quote-font-size: 15px;
+        --page-font-size: 16px;
+        --final-title-font-size: 22px;
+      }
+      
+      .container {
+        padding: 1rem;
+      }
+      
+      .book {
+        height: 360px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="flower-section">
+      <div class="flower-header">Feliz día del libro</div>
+      <div class="flower-image-container">
+        <img src="https://png.pngtree.com/png-clipart/20231016/original/pngtree-bouquet-flowers-of-lilies-of-the-valley-png-image_13323330.png" alt="Lirio del valle">
+      </div>
+      <div class="flower-dedication">Para ti 🌸</div>
+      <div class="flower-quote">"Eres más valiosa y especial que cualquier tesoro. Yo te ofrezco un libro y una flor por la tradición. "</div>
+    </div>
+    <div class="book-section">
+      <div class="book" id="book">
+        <div class="page-container" id="pageContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pages = [
+      {
+        type: 'cover',
+        content: `
+          <div style="margin-top:40px;">
+            <div class='cover-title'>El Principito</div>
+            <div class='cover-subtitle'>Antoine de Saint-Exupéry</div>
+          </div>
+        `
+      },
+      'Un aviador cae en el desierto del Sahara y allí conoce a un extraordinario niño: el Principito, quien le pide que le dibuje un cordero.',
+      'El Principito habita el pequeño asteroide B-612, donde cuida con devoción a una rosa única y caprichosa, su mayor tesoro y su mayor responsabilidad.',
+      'En su viaje por diversos asteroides, encuentra a adultos absortos en sus preocupaciones: un rey sin súbditos, un vanidoso que desea admiración, un bebedor que bebe para olvidar su vergüenza de beber.',
+      'En la Tierra, conoce al Zorro, quien le revela la esencia de la amistad: "Sólo con el corazón se puede ver bien; lo esencial es invisible para los ojos".',
+      'Comprende entonces que su rosa es única en el universo no por sí misma, sino por el tiempo y cariño que le ha dedicado, por los cuidados que le ha prodigado.',
+      'En el desierto, encuentran un pozo milagroso, símbolo de que las cosas más valiosas no son las que se ven, sino las que se sienten y se comparten.',
+      'Tras un año en la Tierra, el Principito decide regresar a su asteroide para cuidar de su rosa, con ayuda de la mordedura de una serpiente.',
+      'Antes de partir, pide al aviador que lo recuerde cada vez que mire las estrellas, pues para él, todas las estrellas serán risas de amistad.',
+      'El aviador, al recordarlo, reflexiona sobre la pérdida, el amor y la amistad, y cómo estas experiencias transforman nuestra percepción del mundo.',
+      'La historia transmite su mensaje eterno: las relaciones humanas y los sentimientos son lo verdaderamente esencial en la vida, aunque sean invisibles a los ojos.',
+      {
+        type: 'final',
+        content: `
+          <div style="height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center;">
+            <div class='final-title'>Fin</div>
+            <div class='dedication'>
+              "Que cada página leída<br>
+              sea un mundo nuevo en tu corazón.<br>
+              El primero de muchos libros."
+            </div>
+            <div class='signature'>Con cariño....tu ñaño</div>
+          </div>
+        `
+      }
+    ];
+
+    const pageContainer = document.getElementById('pageContainer');
+    let currentPage = 0;
+    let isAnimating = false;
+
+    function createPage(pageData, isFront) {
+      const page = document.createElement('div');
+      page.classList.add('page', isFront ? 'page-front' : 'page-back');
+      
+      if (typeof pageData === 'object') {
+        if (pageData.type === 'cover') {
+          page.classList.add('cover-page');
+        } else if (pageData.type === 'final') {
+          page.classList.add('final-page');
+        }
+      }
+      
+      const pageContent = document.createElement('div');
+      pageContent.classList.add('page-content');
+      pageContent.innerHTML = typeof pageData === 'object' ? pageData.content : `<p>${pageData}</p>`;
+      
+      page.appendChild(pageContent);
+      return page;
+    }
+
+    function renderPages() {
+      pageContainer.innerHTML = '';
+      
+      // Página actual (frente)
+      pageContainer.appendChild(createPage(pages[currentPage], true));
+      
+      // Página siguiente (atrás)
+      if (currentPage < pages.length - 1) {
+        pageContainer.appendChild(createPage(pages[currentPage + 1], false));
+      }
+      
+      // Botones de navegación (solo si es necesario)
+      if (currentPage > 0) {
+        const prevBtn = document.createElement('button');
+        prevBtn.classList.add('page-button', 'prev-button');
+        prevBtn.innerHTML = '←';
+        prevBtn.onclick = () => turnPage(-1);
+        pageContainer.appendChild(prevBtn);
+      }
+      
+      if (currentPage < pages.length - 1) {
+        const nextBtn = document.createElement('button');
+        nextBtn.classList.add('page-button', 'next-button');
+        nextBtn.innerHTML = '→';
+        nextBtn.onclick = () => turnPage(1);
+        pageContainer.appendChild(nextBtn);
+      }
+    }
+
+    function turnPage(direction) {
+      if (isAnimating) return;
+      
+      isAnimating = true;
+      
+      if (direction === 1 && currentPage < pages.length - 1) {
+        document.querySelector('.page-front').classList.add('page-turning');
+        setTimeout(() => {
+          currentPage++;
+          renderPages();
+          isAnimating = false;
+        }, 900);
+      } else if (direction === -1 && currentPage > 0) {
+        document.querySelector('.page-front').classList.add('page-appearing');
+        setTimeout(() => {
+          currentPage--;
+          renderPages();
+          isAnimating = false;
+        }, 900);
+      } else {
+        isAnimating = false;
+      }
+    }
+
+    // Navegación con teclado
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        const prevBtn = document.querySelector('.prev-button');
+        if (prevBtn) prevBtn.click();
+      }
+      if (e.key === 'ArrowRight') {
+        const nextBtn = document.querySelector('.next-button');
+        if (nextBtn) nextBtn.click();
+      }
+    });
+
+    // Inicializar
+    renderPages();
+  </script>
+</body>
+</html>

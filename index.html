@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Glassmorphism Login Page</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <section>
+        <div class="leaves">
+            <div class="set">
+                <div><img src="image/leaf_01.png"></div>
+                <div><img src="image/leaf_02.png"></div>
+                <div><img src="image/leaf_03.png"></div>
+                <div><img src="image/leaf_04.png"></div>
+                <div><img src="image/leaf_01.png"></div>
+                <div><img src="image/leaf_02.png"></div>
+                <div><img src="image/leaf_03.png"></div>
+                <div><img src="image/leaf_04.png"></div>
+            </div>
+        </div>
+        <img src="image/bg.jpg" class="bg">
+        <img src="image/girl.png" class="girl">
+        <img src="image/trees.png" class="trees">
+        <div class="login">
+            <h2>Sign In</h2>
+            <form id="loginForm">
+                <div class="inputBox">
+                    <input type="text" placeholder="Username" id="username" required>
+                </div>
+                <div class="inputBox" style="position: relative;">
+                    <input type="password" placeholder="Password" id="password" required>
+                    <i class="fas fa-eye password-toggle" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #fff;"></i>
+                </div>
+                <div class="inputBox">
+                    <input type="submit" value="Login" id="btn">
+                </div>
+            </form>
+            <div class="group">
+                <a href="#">Forget Password</a>
+                <a href="#">Signup</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Protección básica contra inspección
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            alert('Inspección deshabilitada');
+        });
+        
+        document.addEventListener('keydown', function(e) {
+            // Deshabilitar F12
+            if (e.key === 'F12' || e.keyCode === 123) {
+                e.preventDefault();
+                alert('Inspección deshabilitada');
+                return false;
+            }
+            
+            // Deshabilitar Ctrl+Shift+I (Chrome/Firefox)
+            if (e.ctrlKey && e.shiftKey && e.key === 'I') {
+                e.preventDefault();
+                alert('Inspección deshabilitada');
+                return false;
+            }
+            
+            // Deshabilitar Ctrl+Shift+C (Chrome)
+            if (e.ctrlKey && e.shiftKey && e.key === 'C') {
+                e.preventDefault();
+                alert('Inspección deshabilitada');
+                return false;
+            }
+            
+            // Deshabilitar Ctrl+U (Ver código fuente)
+            if (e.ctrlKey && e.key === 'u') {
+                e.preventDefault();
+                alert('Inspección deshabilitada');
+                return false;
+            }
+            
+            // Deshabilitar Ctrl+Shift+J (Chrome console)
+            if (e.ctrlKey && e.shiftKey && e.key === 'J') {
+                e.preventDefault();
+                alert('Inspección deshabilitada');
+                return false;
+            }
+        });
+        
+        // Detectar herramientas de desarrollo
+        function detectDevTools() {
+            const widthThreshold = window.outerWidth - window.innerWidth > 160;
+            const heightThreshold = window.outerHeight - window.innerHeight > 160;
+            
+            if (widthThreshold || heightThreshold) {
+                alert('Herramientas de desarrollo detectadas. Por favor, ciérrelas.');
+                document.body.innerHTML = '<h1 style="color:white;text-align:center;padding-top:50px;">Acceso no permitido</h1>';
+            }
+        }
+        
+        // Verificar periódicamente
+        setInterval(detectDevTools, 1000);
+        
+        // Validación de login
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username === "OS_24" && password === "admin_OS2025") {
+                window.location.href = "html/menu.html";
+            } else {
+                alert("Usuario o contraseña incorrectos. Intente nuevamente.");
+            }
+        });
+
+        // Funcionalidad para mostrar/ocultar contraseña
+        const passwordToggle = document.querySelector('.password-toggle');
+        const passwordInput = document.getElementById('password');
+        
+        passwordToggle.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');
+        });
+    </script>
+</body>
+</html>

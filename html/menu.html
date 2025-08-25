@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Menú Principal</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/menu.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <section id="mainSection" onclick="toggleLeaves(event)">
+        <div class="leaves">
+            <div class="set">
+                <div><img src="../image/leaf_01.png"></div>
+                <div><img src="../image/leaf_02.png"></div>
+                <div><img src="../image/leaf_03.png"></div>
+                <div><img src="../image/leaf_04.png"></div>
+                <div><img src="../image/leaf_01.png"></div>
+                <div><img src="../image/leaf_02.png"></div>
+                <div><img src="../image/leaf_03.png"></div>
+                <div><img src="../image/leaf_04.png"></div>
+            </div>
+        </div>
+        <img src="../image/bg.jpg" class="bg">
+        <img src="../image/girl.png" class="girl">
+        <img src="../image/trees.png" class="trees">
+        
+        <!-- Mensaje indicador -->
+        <div class="leaves-message" id="leavesMessage">Clic para activar hojas cayendo</div>
+        
+        <div class="login">
+            <h2>Menú Principal</h2>
+            <div class="menu-container">
+                <!-- Cuadro O -->
+                <div class="menu-card" onclick="toggleSubmenu('o', event)">
+                    <h1>O</h1>
+                </div>
+                
+                <!-- Cuadro S -->
+                <div class="menu-card" onclick="toggleSubmenu('s', event)">
+                    <h1>S</h1>
+                </div>
+            </div>
+
+            <!-- Submenú para O (lado izquierdo) -->
+            <div id="submenu-o" class="submenu submenu-left">
+                <button onclick="redirectTo('O/Libro_Rosa_op1.html')">Opción O1</button>
+                <button onclick="redirectTo('O/friend_letter_op2.html')">Opción O2</button>
+            </div>
+
+            <!-- Submenú para S (lado derecho) -->
+            <div id="submenu-s" class="submenu submenu-right">
+                <button onclick="redirectTo('S/Día_Libro_op1.html')">Opción S1</button>
+                <button onclick="redirectTo('S/Feliz_día_op2.html')">Opción S2</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Variable para controlar el estado de las hojas
+        let leavesActive = false;
+        let leavesTimeout = null;
+        
+        // Función para alternar la animación de hojas
+        function toggleLeaves(event) {
+            // Prevenir que el clic se propague a elementos hijos
+            if (event) {
+                event.stopPropagation();
+            }
+            
+            const leaves = document.querySelectorAll('.leaves .set div');
+            const message = document.getElementById('leavesMessage');
+            const section = document.getElementById('mainSection');
+            
+            if (leavesActive) {
+                // Desactivar hojas - esperar a que terminen de caer
+                message.textContent = 'Deteniendo hojas...';
+                message.style.background = 'rgba(200, 100, 100, 0.7)';
+                
+                // Pausar animación pero mantener visibilidad hasta que terminen
+                leaves.forEach(leaf => {
+                    leaf.style.animationPlayState = 'paused';
+                });
+                
+                // Esperar 2 segundos (tiempo máximo de caída) y luego ocultar
+                clearTimeout(leavesTimeout);
+                leavesTimeout = setTimeout(() => {
+                    leaves.forEach(leaf => {
+                        leaf.style.opacity = '0';
+                    });
+                    section.classList.remove('leaves-active');
+                    section.classList.add('leaves-inactive');
+                    message.textContent = 'Clic para activar hojas cayendo';
+                    message.style.background = 'rgba(0, 0, 0, 0.5)';
+                    leavesActive = false;
+                }, 2000);
+                
+            } else {
+                // Activar hojas
+                leavesActive = true;
+                section.classList.remove('leaves-inactive');
+                section.classList.add('leaves-active');
+                
+                // Hacer visibles las hojas con transición
+                leaves.forEach(leaf => {
+                    leaf.style.opacity = '1';
+                    leaf.style.animationPlayState = 'running';
+                });
+                
+                message.textContent = 'Clic para detener hojas';
+                message.style.background = 'rgba(100, 200, 100, 0.7)';
+            }
+        }
+        
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', function() {
+            const leaves = document.querySelectorAll('.leaves .set div');
+            const section = document.getElementById('mainSection');
+            
+            // Asegurar que las hojas inicien ocultas y pausadas
+            leaves.forEach(leaf => {
+                leaf.style.animationPlayState = 'paused';
+                leaf.style.opacity = '0';
+            });
+            
+            section.classList.add('leaves-inactive');
+        });
+
+        // Control de submenús
+        let activeMenu = null;
+
+        function toggleSubmenu(menuType, event) {
+            // Prevenir que el clic active/desactive las hojas
+            event.stopPropagation();
+            
+            const submenu = document.getElementById(`submenu-${menuType}`);
+            
+            if (activeMenu === menuType) {
+                submenu.style.display = 'none';
+                activeMenu = null;
+                return;
+            }
+            
+            document.querySelectorAll('.submenu').forEach(sm => {
+                sm.style.display = 'none';
+            });
+            
+            submenu.style.display = 'flex';
+            activeMenu = menuType;
+        }
+
+        function redirectTo(page) {
+            window.location.href = page;
+        }
+
+        // Cerrar submenús al hacer clic fuera de ellos
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('.menu-card') && !event.target.closest('.submenu')) {
+                document.querySelectorAll('.submenu').forEach(submenu => {
+                    submenu.style.display = 'none';
+                });
+                activeMenu = null;
+            }
+        });
+
+        // ... resto del código de protección
+    </script>
+</body>
+</html>

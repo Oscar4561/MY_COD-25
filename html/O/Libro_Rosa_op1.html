@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Libro Abierto con Rosa</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            font-family: 'Georgia', serif;
+            margin: 0;
+            overflow: hidden;
+        }
+        
+        .scene {
+            display: flex;
+            align-items: center;
+            position: relative;
+            perspective: 1200px;
+        }
+        
+        .book-open {
+            display: flex;
+            width: 700px;
+            height: 500px;
+            position: relative;
+            transform-style: preserve-3d;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border-radius: 5px;
+        }
+        
+        .page-left, .page-right {
+            width: 50%;
+            height: 100%;
+            background: #FFF8E7;
+            padding: 40px;
+            box-sizing: border-box;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-left {
+            border-right: 1px solid #e0d0b5;
+            box-shadow: inset -5px 0 15px rgba(0,0,0,0.1);
+            border-radius: 5px 0 0 5px;
+        }
+        
+        .page-right {
+            box-shadow: inset 5px 0 15px rgba(0,0,0,0.1);
+            border-radius: 0 5px 5px 0;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .page-content {
+            height: 100%;
+            overflow: hidden;
+            padding-right: 15px;
+            background: linear-gradient(to bottom, transparent 95%, rgba(0,0,0,0.05) 100%);
+            background-size: 100% 30px;
+            line-height: 32px;
+            position: relative;
+            z-index: 20;
+        }
+        
+        h1 {
+            font-size: 28px;
+            margin: 15px 0 25px;
+            color: #5D2906;
+            text-align: center;
+            border-bottom: 1px solid #D2B48C;
+            padding-bottom: 10px;
+            font-variant: small-caps;
+        }
+        
+        p {
+            font-size: 16px;
+            line-height: 28px;
+            color: #5D2906;
+            text-align: justify;
+            margin-bottom: 18px;
+        }
+        
+        p:first-letter {
+            font-size: 28px;
+            color: #8B4513;
+            font-weight: bold;
+            float: left;
+            margin-right: 6px;
+            line-height: 28px;
+        }
+        
+        /* Rosa detrás de todo el contenido */
+        .rose {
+            position: absolute;
+            width: 120px;
+            height: 180px;
+            right: 20px;
+            bottom: 20px;
+            z-index: 5;
+            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.3));
+            opacity: 0.85;
+        }
+        
+        /* Dedicatoria en lado izquierdo */
+        .dedication {
+            position: absolute;
+            left: 40px; /* Cambiado de right a left */
+            bottom: 40px;
+            text-align: left; /* Alineación izquierda */
+            font-style: italic;
+            color: #8B4513;
+            font-size: 18px;
+            z-index: 30;
+            background: rgba(255, 248, 231, 0.95);
+            padding: 10px 15px;
+            border-radius: 3px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            max-width: 200px;
+            border-left: 2px solid #D2B48C; /* Borde izquierdo decorativo */
+        }
+        
+        .flower {
+            position: absolute;
+            width: 90px;
+            height: 90px;
+            left: 15px;
+            top: 5px;
+            animation: sway 6s infinite ease-in-out;
+        }
+        
+        .petal {
+            position: absolute;
+            width: 45px;
+            height: 55px;
+            background: linear-gradient(to bottom, #FF69B4, #C71585);
+            border-radius: 50%;
+            box-shadow: 1px 1px 3px rgba(0,0,0,0.2));
+        }
+        
+        .petal:nth-child(1) { transform: rotate(0deg) translateY(-35px); }
+        .petal:nth-child(2) { transform: rotate(45deg) translateY(-35px); }
+        .petal:nth-child(3) { transform: rotate(90deg) translateY(-35px); }
+        .petal:nth-child(4) { transform: rotate(135deg) translateY(-35px); }
+        .petal:nth-child(5) { transform: rotate(180deg) translateY(-35px); }
+        .petal:nth-child(6) { transform: rotate(225deg) translateY(-35px); }
+        .petal:nth-child(7) { transform: rotate(270deg) translateY(-35px); }
+        .petal:nth-child(8) { transform: rotate(315deg) translateY(-35px); }
+        
+        .stem {
+            position: absolute;
+            width: 6px;
+            height: 120px;
+            background: linear-gradient(to right, #228B22, #2E8B57);
+            top: 80px;
+            left: 50px;
+            transform: rotate(-10deg);
+            z-index: -1;
+            border-radius: 3px;
+        }
+        
+        .leaf {
+            position: absolute;
+            width: 35px;
+            height: 25px;
+            background: #2E8B57;
+            border-radius: 50% 0 50% 0;
+            top: 100px;
+            left: 45px;
+            transform: rotate(-30deg);
+        }
+        
+        @keyframes sway {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(-15deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="scene">
+        <div class="book-open">
+            <div class="page-left">
+                <div class="page-content">
+                    <h1>La Rosa y el Tiempo</h1>
+                    <p>Una rosa descansa sobre estas páginas, efímera como las palabras que la describen. Su belleza nos recuerda que lo más valioso a menudo es lo que menos dura.</p>
+                    <p>El libro permanece mientras la flor se marchita, pero ambos comparten una verdad: su esencia perdura en quien los contempla con atención.</p>
+                </div>
+            </div>
+            <div class="page-right">
+                <div class="page-content">
+                    <p>Hoy, esta rosa acompaña mi lectura, mañana será sólo un recuerdo entre estas páginas. Así es la vida: un instante de perfección entre lo que fue y lo que será.</p>
+                    <p>Que este momento, flor y libro unidos, te inspire a apreciar lo fugaz y lo eterno en igual medida.</p>
+                </div>
+                <div class="rose">
+                    <div class="flower">
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                    </div>
+                    <div class="stem"></div>
+                    <div class="leaf"></div>
+                </div>
+                <div class="dedication">
+                    De Andy para Oda.<br>
+                    Feliz día del libro
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

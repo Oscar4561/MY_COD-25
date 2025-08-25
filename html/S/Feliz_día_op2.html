@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz día enfermera</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: white;
+      transition: background 0.5s ease;
+    }
+
+    .cofia {
+      width: 80px;
+      cursor: pointer;
+      animation: heartbeat 1s infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    .message {
+      display: none;
+      max-width: 600px;
+      padding: 30px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+      text-align: justify;
+      margin: 20px;
+    }
+
+    .message h1 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .container {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .visible .message {
+      display: block;
+    }
+
+    .visible {
+      background: #f7a9c2;
+      flex-direction: column;
+    }
+
+    .click-text {
+      font-size: 1.2rem;
+      color: #e74c3c;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .message {
+        padding: 20px;
+        font-size: 1rem;
+      }
+
+      .message h1 {
+        font-size: 1.5rem;
+      }
+
+      .click-text {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="cardContainer">
+    <div class="click-text" id="clickText">Click aquí!</div>
+    <!-- Imagen de cofia desde Pinterest -->
+    <img 
+      src="https://i.pinimg.com/originals/98/da/b3/98dab3ba028011a02a5217c89d618616.png" 
+      alt="Cofia de enfermera" 
+      id="cofia" 
+      class="cofia" 
+    />
+
+    <div class="message" id="message">
+  <h1>Querida Ñaña,</h1>
+  <p>
+    Eres de las personas más maravillosas que conozco y hoy, 12 de mayo, no podía dejar pasar la oportunidad para decirte lo orgulloso que estoy de ti. En un mundo donde la prisa y el egoísmo es pan de cada día, tú elegiste una profesión que consiste en cuidar, sanar y consolar con ese corazón gigante que te caracteriza. A pesar de los motivos de tu elección, siempre lo das todo y eso siempre ha sido digno de respeto y admiración.
+  </p>
+  <p>
+    Alguien dijo alguna vez que ser enfermera no es solo un trabajo; es un acto de amor y valentía. Sé que hay días agotadores, turnos interminables y momentos difíciles, pero también sé que, gracias a ti, alguien hoy respira aliviado, siente menos dolor o recupera la esperanza. Eres la luz en los momentos más oscuros para aquellos a quienes cuidas, no solamente hablo de los pacientes.
+  </p>
+  <p style="text-align: right; margin-top: 2rem;">
+    Con cariño,<br>
+    Tu Ñaño ❤️
+  </p>
+</div>
+
+  <script>
+    const cofía = document.getElementById('cofia');
+    const cardContainer = document.getElementById('cardContainer');
+    const clickText = document.getElementById('clickText');
+
+    cofía.addEventListener('click', () => {
+      cardContainer.classList.toggle('visible');
+      clickText.style.display = cardContainer.classList.contains('visible') ? 'none' : 'block';
+    });
+  </script>
+</body>
+</html>
